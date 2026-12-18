@@ -1,0 +1,212 @@
+{
+  "username": "Auric-Coder",
+  "shortName": "HEMANGA",
+  "role": "AI/ML engineer building RAG and prediction systems",
+  "location": "Assam, India",
+  "photo": "profile/assets/photo.png",
+  "about": [
+    {
+      "message": "shipping PrecisAI, a from-scratch BiGRU summarizer for news and circulars",
+      "when": "today"
+    },
+    {
+      "message": "learning probability, statistics and linear algebra for ML",
+      "when": "this week"
+    },
+    {
+      "message": "shipped MultiDocChat v2: hybrid BM25 + vector RAG, 34/34 tests",
+      "when": "last month"
+    },
+    {
+      "message": "init: B.Tech CSE (AI/ML), Lovely Professional University",
+      "when": "2024"
+    }
+  ],
+  "stack": [
+    "Python",
+    "PyTorch",
+    "TensorFlow",
+    "Keras",
+    "scikit-learn",
+    "XGBoost",
+    "NumPy",
+    "Pandas",
+    "LangChain",
+    "Streamlit",
+    "Flask",
+    "SQL",
+    "Java",
+    "C++",
+    "Linux",
+    "Git"
+  ],
+  "projects": [
+    {
+      "name": "MultiDocChat v2",
+      "link": "https://multidocchats.streamlit.app",
+      "description": "Hybrid RAG platform that answers across PDFs, DOCX and web pages with cited sources and a RAGAS scorecard.",
+      "language": "Python",
+      "tags": [
+        "RAG",
+        "BM25",
+        "Streamlit"
+      ]
+    },
+    {
+      "name": "PrecisAI",
+      "link": "https://github.com/Auric-Coder/PrecisAI",
+      "description": "Abstractive and extractive summarizer for long news and government circulars, built from scratch in PyTorch.",
+      "language": "Python",
+      "tags": [
+        "PyTorch",
+        "NLP",
+        "Seq2Seq"
+      ]
+    },
+    {
+      "name": "DropoutQI",
+      "link": "https://github.com/Auric-Coder?tab=repositories",
+      "description": "Flask app that flags at-risk students from academic and behavioural data with a 92.8% ROC-AUC model.",
+      "language": "Python",
+      "tags": [
+        "Flask",
+        "scikit-learn",
+        "ML"
+      ]
+    },
+    {
+      "name": "Auto Insurance Fraud Detection",
+      "link": "https://github.com/Auric-Coder?tab=repositories",
+      "description": "XGBoost classifier that flags suspicious auto insurance claims, served through a Streamlit dashboard.",
+      "language": "Python",
+      "tags": [
+        "XGBoost",
+        "Streamlit",
+        "Imbalanced data"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "handle": "hemangakashyap.in",
+      "url": "https://www.hemangakashyap.in/en",
+      "icon": "Portfolio"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "@Auric-Coder",
+      "url": "https://github.com/Auric-Coder",
+      "icon": "GitHub"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/hemangakashyap",
+      "url": "https://www.linkedin.com/in/hemangakashyap",
+      "icon": "LinkedIn"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "handle": "hemangakashyap28@gmail.com",
+      "url": "mailto:hemangakashyap28@gmail.com",
+      "icon": "Email"
+    }
+  ],
+  "bio": "I'm a third-year Computer Science undergrad specializing in AI/ML, focused on building systems that go beyond a Jupyter notebook: full pipelines from data to a deployed, usable product. I care about retrieval-augmented generation, applied ML for real-world classification problems, and writing code that's clean enough to hand off to someone else.",
+  "facts": [
+    "B.Tech CSE (AI/ML), Lovely Professional University",
+    "Class of 2028",
+    "CGPA 8.62"
+  ],
+  "openTo": "ML and data science internships, research collaborations, AI/ML and full-stack projects",
+  "expertise": [
+    {
+      "domain": "Classical ML",
+      "level": 4,
+      "details": "Regression, classification, ensemble learning (XGBoost), model evaluation"
+    },
+    {
+      "domain": "Feature Engineering",
+      "level": 4,
+      "details": "Preprocessing, dimensionality reduction, pipeline design"
+    },
+    {
+      "domain": "RAG / LLM Applications",
+      "level": 4,
+      "details": "LangChain, hybrid retrieval (vector + BM25), evaluation (RAGAS), LLM inference APIs"
+    },
+    {
+      "domain": "Model Deployment",
+      "level": 4,
+      "details": "Flask and Streamlit apps, prediction pipelines, cloud-hosted demos"
+    },
+    {
+      "domain": "Unsupervised Learning",
+      "level": 3,
+      "details": "Clustering, dimensionality reduction"
+    },
+    {
+      "domain": "DSA and SQL",
+      "level": 4,
+      "details": "Competitive-programming background, query optimization"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "IOQM Top Qualifier",
+      "details": "Top finisher from Assam in the Indian Olympiad Qualifier in Mathematics"
+    },
+    {
+      "title": "1st Place, CodeClash / CodeXtreme",
+      "details": "Winner of a competitive coding competition"
+    }
+  ],
+  "focus": {
+    "learning": [
+      "Probability and statistics for ML",
+      "Linear algebra and optimization theory"
+    ],
+    "building": [
+      "Production-grade RAG applications",
+      "End-to-end ML deployment pipelines"
+    ],
+    "exploring": [
+      "Amazon ML Summer Training curriculum",
+      "Advanced retrieval strategies for LLM apps"
+    ],
+    "open_to": [
+      "ML / data science internships",
+      "Research collaborations",
+      "Open-source AI/ML contributions"
+    ]
+  },
+  "profiles": [
+    {
+      "id": "leetcode",
+      "label": "LeetCode",
+      "handle": "HemangaCoder",
+      "url": "https://leetcode.com/u/HemangaCoder",
+      "icon": "LeetCode"
+    },
+    {
+      "id": "geeksforgeeks",
+      "label": "GeeksforGeeks",
+      "handle": "hemangaka8200",
+      "url": "https://www.geeksforgeeks.org/profile/hemangaka8200",
+      "icon": "GeeksforGeeks"
+    },
+    {
+      "id": "hackerrank",
+      "label": "HackerRank",
+      "handle": "hemangakashyap28",
+      "url": "https://www.hackerrank.com/profile/hemangakashyap28",
+      "icon": "HackerRank"
+    }
+  ],
+  "snake": "https://raw.githubusercontent.com/Auric-Coder/Auric-Coder/output/github-contribution-grid-snake.svg",
+  "photoGrid": 52
+}
