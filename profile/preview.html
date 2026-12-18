@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Profile cards preview</title>
+<style>body{margin:0;font:14px system-ui;transition:background .2s}.bar{position:sticky;top:0;padding:10px 16px;display:flex;gap:8px;align-items:center;background:inherit;border-bottom:1px solid #8884;z-index:2}
+button{font:inherit;padding:4px 12px;border-radius:6px;border:1px solid #8886;background:transparent;color:inherit;cursor:pointer}button.on{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
+.page{width:830px;max-width:100%;margin:20px auto;display:flex;flex-direction:column;gap:12px}.row{display:flex;justify-content:space-between}img{display:block}</style>
+<div class="bar"><b>Preview at README width (830px)</b><button data-m="light">Light</button><button data-m="dark">Dark</button></div>
+<div class="page"><img data-card="header" style="width:100%" alt="header">
+<img data-card="about" style="width:100%" alt="about">
+<img data-card="activity" style="width:100%" alt="activity">
+<img data-card="stack" style="width:100%" alt="stack">
+<img data-card="expertise" style="width:100%" alt="expertise">
+<div class="row"><img data-card="stats" style="width:49%" alt="stats"><img data-card="languages" style="width:49%" alt="languages"></div>
+<img data-card="streak" style="width:100%" alt="streak">
+<img data-card="contributions" style="width:100%" alt="contributions">
+<img data-card="projects-heading" style="width:100%" alt="projects-heading">
+<div class="row"><img data-card="project-1" style="width:49%" alt="project-1"><img data-card="project-2" style="width:49%" alt="project-2"></div>
+<div class="row"><img data-card="project-3" style="width:49%" alt="project-3"><img data-card="project-4" style="width:49%" alt="project-4"></div>
+<img data-card="achievements" style="width:100%" alt="achievements">
+<img data-card="profiles-heading" style="width:100%" alt="profiles-heading">
+<div class="row"><img data-card="link-leetcode" style="width:23%" alt="link-leetcode"><img data-card="link-geeksforgeeks" style="width:23%" alt="link-geeksforgeeks"><img data-card="link-hackerrank" style="width:23%" alt="link-hackerrank"></div>
+<img data-card="focus" style="width:100%" alt="focus">
+<div class="row"><img data-card="link-portfolio" style="width:23%" alt="link-portfolio"><img data-card="link-github" style="width:23%" alt="link-github"><img data-card="link-linkedin" style="width:23%" alt="link-linkedin"><img data-card="link-email" style="width:23%" alt="link-email"></div>
+<img data-card="footer" style="width:100%" alt="footer"></div>
+<script>
+const set=m=>{document.body.style.background=m==='dark'?'#0d1117':'#ffffff';document.body.style.color=m==='dark'?'#e6edf3':'#1f2328';
+document.querySelectorAll('img[data-card]').forEach(i=>i.src='cards/'+i.dataset.card+'-'+m+'.svg');
+document.querySelectorAll('button[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m))};
+document.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>set(b.dataset.m));
+set(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+</script>
