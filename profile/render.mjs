@@ -72,19 +72,22 @@ const pic = (name, alt, width) =>
   `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" alt="${alt.replace(/"/g, '&quot;')}" width="${width}"></picture>`;
 const linked = (url, inner) => `<a href="${url}">${inner}</a>`;
 const activityAlt = `Recent activity: ${cfg.about.map((a) => `${a.when}, ${a.message}`).join('; ')}`;
-const linkRow = (list) => [`<p align="center">`, ...list.flatMap((l) => [linked(l.url, pic(`link-${l.id}`, `${l.label}: ${l.handle}`, '23%')), ' ']), `</p>`, ''];
+const row = (items) => `<p align="center">${items.join(' ')}</p>`;
+const linkRow = (list) => [row(list.map((l) => linked(l.url, pic(`link-${l.id}`, `${l.label}: ${l.handle}`, '23%')))), ''];
+const projectCards = cfg.projects.map((p, i) => linked(p.link, pic(`project-${i + 1}`, `${p.name}: ${p.description}`, '49%')));
+const projectRows = Array.from({ length: Math.ceil(projectCards.length / 2) }, (_, r) => [row(projectCards.slice(r * 2, r * 2 + 2)), '']).flat();
 const md = [
   `<div align="center">`, pic('header', `${cfg.shortName}: ${cfg.role}. ${cfg.location}.`, '100%'), `</div>`, '',
   pic('about', `About ${cfg.shortName}: ${cfg.bio}`, '100%'), '',
   pic('activity', activityAlt, '100%'), '',
   pic('stack', `Tech stack: ${cfg.stack.join(', ')}`, '100%'), '',
   pic('expertise', `AI/ML expertise: ${cfg.expertise.map((e) => `${e.domain} ${e.level} out of 5`).join(', ')}`, '100%'), '',
-  `<p align="center">`, pic('stats', 'GitHub stats: commits, pull requests, issues, stars and repositories', '49%'), ' ', pic('languages', 'Top languages by share of code', '49%'), `</p>`, '',
+  row([pic('stats', 'GitHub stats: commits, pull requests, issues, stars and repositories', '49%'), pic('languages', 'Top languages by share of code', '49%')]), '',
   pic('streak', 'Contribution calendar for the last year with total, current and longest streak', '100%'), '',
   pic('contributions', 'Line chart of daily contributions over the last 31 days', '100%'), '',
   ...(cfg.snake ? [`<p align="center"><img src="${cfg.snake}" alt="Snake eating the contribution graph" width="100%"></p>`, ''] : []),
   pic('projects-heading', 'Projects', '100%'), '',
-  `<p align="center">`, ...cfg.projects.flatMap((p, i) => [linked(p.link, pic(`project-${i + 1}`, `${p.name}: ${p.description}`, '49%')), i % 2 === 0 ? ' ' : (i < cfg.projects.length - 1 ? '<br>' : '')]), `</p>`, '',
+  ...projectRows,
   pic('achievements', `Achievements: ${cfg.achievements.map((a) => a.title).join('; ')}`, '100%'), '',
   pic('profiles-heading', 'Coding profiles', '100%'), '',
   ...linkRow(cfg.profiles),
