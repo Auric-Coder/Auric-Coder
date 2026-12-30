@@ -4,24 +4,6 @@
   "role": "AI/ML engineer building RAG and prediction systems",
   "location": "Assam, India",
   "photo": "profile/assets/photo.png",
-  "about": [
-    {
-      "message": "shipping PrecisAI, a from-scratch BiGRU summarizer for news and circulars",
-      "when": "today"
-    },
-    {
-      "message": "learning probability, statistics and linear algebra for ML",
-      "when": "this week"
-    },
-    {
-      "message": "shipped MultiDocChat v2: hybrid BM25 + vector RAG, 34/34 tests",
-      "when": "last month"
-    },
-    {
-      "message": "init: B.Tech CSE (AI/ML), Lovely Professional University",
-      "when": "2024"
-    }
-  ],
   "stack": [
     "Python",
     "PyTorch",

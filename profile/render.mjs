@@ -8,7 +8,8 @@ import { PAL } from './lib/theme.mjs';
 import { sampleData } from './lib/sample.mjs';
 import { levelOf } from './lib/streak.mjs';
 import * as cards from './lib/cards.mjs';
-import { clamp } from './lib/util.mjs';
+import { clamp, esc } from './lib/util.mjs';
+import { activityDescription } from './lib/activity.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -69,9 +70,9 @@ console.log(`Wrote ${written.length} SVGs to profile/cards/ (${(written.reduce((
 
 // ---- README.md
 const pic = (name, alt, width) =>
-  `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" alt="${alt.replace(/"/g, '&quot;')}" width="${width}"></picture>`;
+  `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" alt="${esc(alt)}" width="${width}"></picture>`;
 const linked = (url, inner) => `<a href="${url}">${inner}</a>`;
-const activityAlt = `Recent activity: ${cfg.about.map((a) => `${a.when}, ${a.message}`).join('; ')}`;
+const activityAlt = activityDescription(data);
 const row = (items) => `<p align="center">${items.join(' ')}</p>`;
 const linkRow = (list) => [row(list.map((l) => linked(l.url, pic(`link-${l.id}`, `${l.label}: ${l.handle}`, '23%')))), ''];
 const projectCards = cfg.projects.map((p, i) => linked(p.link, pic(`project-${i + 1}`, `${p.name}: ${p.description}`, '49%')));

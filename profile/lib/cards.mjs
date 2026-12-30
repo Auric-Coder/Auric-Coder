@@ -2,8 +2,9 @@ import { Card } from './card.mjs';
 import { photoShades } from './theme.mjs';
 import { textToGrid } from './pixelfont.mjs';
 import { getIcon, iconSvg } from './icons.mjs';
-import { rng, hash7, truncate, wrapText, fmtNum, fmtRange, fmtDate, monthName, clamp, r1 } from './util.mjs';
+import { rng, truncate, wrapText, fmtNum, fmtRange, fmtDate, monthName, clamp, r1 } from './util.mjs';
 import { flatten, computeStreaks } from './streak.mjs';
+import { activityRows, activityDate, activityDescription } from './activity.mjs';
 
 const SAMPLE = 'Sample data';
 const CW = 0.6; // JetBrains Mono advance width / font-size
@@ -55,23 +56,29 @@ export async function header({ cfg, mode, pal, photo }) {
 }
 
 // ---------------------------------------------------------------- 2b. activity (git log --graph)
-export async function activity({ cfg, mode, pal }) {
-  const W = 1280, n = cfg.about.length, top = 112, rowH = 56, H = top + (n - 1) * rowH + 62;
-  const c = new Card({ file: 'activity', width: W, height: H, mode, pal, T: 12, title: 'Activity: recent history as a git log', desc: cfg.about.map((a) => `${a.when}: ${a.message}`).join('. ') });
-  c.heading('activity', 'git log --graph');
+export async function activity({ data, mode, pal }) {
+  const rows = activityRows(data), W = 1280, n = rows.length, top = 112, rowH = 56;
+  const H = top + Math.max(0, n - 1) * rowH + 62;
+  const c = new Card({ file: 'activity', width: W, height: H, mode, pal, T: 12, title: 'Activity: recent public commits', desc: activityDescription(data) });
+  c.heading('activity', 'git log --graph', 'Public commits');
+  if (!n) {
+    c.add(c.text(44, top + 6, activityDescription(data), { size: 16, fill: pal.sub }));
+    return c;
+  }
   const gx = 70, y0 = top, y1 = top + (n - 1) * rowH;
-  c.add(c.rect(gx - 1.5, y0, 3, y1 - y0, { cls: c.anim.grow(0.3, 0.45 * n), fill: pal.accent }));
-  cfg.about.forEach((a, i) => {
+  if (n > 1) c.add(c.rect(gx - 1.5, y0, 3, y1 - y0, { cls: c.anim.grow(0.3, 0.45 * n), fill: pal.accent }));
+  rows.forEach((entry, i) => {
     const y = top + i * rowH, d = 0.3 + i * 0.45, head = i === 0;
     const node = head
       ? `<circle class="${c.anim.cls('pop', d)}" cx="${gx}" cy="${y}" r="8" fill="${pal.card}" stroke="${pal.accent}" stroke-width="3"/>`
       : `<circle class="${c.anim.cls('pop', d)}" cx="${gx}" cy="${y}" r="8" fill="${pal.accent}"/>`;
-    let row = c.text(110, y + 6, hash7(a.message), { size: 16, fill: pal.sub });
-    let mx = 110 + 7 * 16 * CW + 16;
-    if (head) { const tag = '(HEAD -> main)'; row += c.text(mx, y + 6, tag, { size: 16, fill: pal.accent, weight: 700 }); mx += tag.length * 16 * CW + 14; }
-    const maxChars = Math.floor((W - 44 - 150 - mx) / (16 * CW));
-    row += c.text(mx, y + 6, truncate(a.message, maxChars), { size: 16 });
-    row += c.text(W - 44, y + 6, a.when, { size: 14, fill: pal.sub, anchor: 'end' });
+    let row = c.text(110, y + 6, entry.sha.slice(0, 7), { size: 16, fill: pal.sub });
+    const mx = 110 + 7 * 16 * CW + 16;
+    const maxRepo = Math.floor((W - 44 - 150 - mx) / (16 * CW));
+    row += c.text(mx, y + 6, truncate(entry.repo, maxRepo), { size: 16, fill: pal.accent, weight: 700 });
+    row += c.text(W - 44, y + 6, activityDate(entry), { size: 14, fill: pal.sub, anchor: 'end' });
+    const maxMessage = Math.floor((W - 44 - mx) / (16 * CW));
+    row += c.text(mx, y + 28, truncate(entry.message, maxMessage), { size: 16 });
     c.add(node).add(`<g class="${c.anim.cls('fade', d)}">${row}</g>`);
   });
   return c;

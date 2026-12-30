@@ -3,6 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fetchRecentCommits } from './lib/activity.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
@@ -39,7 +40,7 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
   }
 }`;
 
-export function normalize({ login, profile, repos, commits, calendar }) {
+export function normalize({ login, profile, repos, commits, calendar, recentCommits }) {
   const langs = new Map();
   let stars = 0;
   for (const r of repos) {
@@ -50,7 +51,7 @@ export function normalize({ login, profile, repos, commits, calendar }) {
     }
   }
   return {
-    sample: false, login, fetchedAt: new Date().toISOString(),
+    sample: false, login, fetchedAt: new Date().toISOString(), recentCommits,
     followers: profile.followers.totalCount, following: profile.following.totalCount,
     repos: profile.repositories.totalCount, stars, commits,
     prs: profile.pullRequests.totalCount, issues: profile.issues.totalCount,
@@ -105,7 +106,8 @@ async function main() {
   const { user } = await gql(Q_RANGE, { login, from: from.toISOString(), to: now.toISOString() });
   const calendar = user.contributionsCollection.contributionCalendar;
 
-  const out = normalize({ login, profile, repos, commits, calendar });
+  const recentCommits = await fetchRecentCommits(login, token);
+  const out = normalize({ login, profile, repos, commits, calendar, recentCommits });
   await fs.mkdir(path.join(here, 'data'), { recursive: true });
   await fs.writeFile(path.join(here, 'data', 'github.json'), JSON.stringify(out, null, 2));
   console.log(`Saved profile/data/github.json: ${out.commits} commits, ${out.prs} PRs, ${out.issues} issues, ${out.stars} stars, ${out.repos} repos, ${out.calendar.total} contributions in the last year.`);
